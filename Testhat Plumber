@@ -1,0 +1,141 @@
+# ============================================================================
+
+# R Full Mega Boilerplate - Complete File with Function Comments
+
+# ============================================================================
+
+# This file demonstrates a full R setup.
+
+#
+
+# R Overview:
+
+# - Created by: Ross Ihaka and Robert Gentleman (1993, University of Auckland)
+
+# - Type: Statistical programming language, functional and procedural
+
+# - Popular systems built in R: Shiny apps, RStudio, ggplot2-based dashboards, Bioconductor pipelines, data science in Google/Facebook/Pharma
+
+# ============================================================================
+
+# ======================= BASIC TYPES =======================
+
+# Numeric vector example
+
+nums <- c(1, 2, 3, 4, 5)
+
+# Character vector example
+
+names <- c("Alice", "Bob", "Charlie")
+
+# List example (heterogeneous)
+
+my_list <- list(name="Alice", age=30, scores=c(90,85,88))
+
+# Data frame example
+
+my_df <- data.frame(name=c("Alice","Bob"), score=c(90,85))
+
+# ======================= FUNCTIONS =======================
+
+#' Add two numbers
+#' @param a numeric
+#' @param b numeric
+#' @return sum of a and b
+add_numbers <- function(a, b) {
+return(a + b)
+}
+
+#' Mean of numeric vector
+#' @param vec numeric vector
+#' @return mean
+compute_mean <- function(vec) {
+return(mean(vec))
+}
+
+#' Filter names longer than n characters
+#' @param names character vector
+#' @param n integer
+#' @return filtered character vector
+filter_names <- function(names, n) {
+return(names[nchar(names) > n])
+}
+
+# ======================= ADVANCED FUNCTIONALITY =======================
+
+# Using anonymous functions with lapply
+
+squared_nums <- lapply(nums, function(x) x^2)
+
+# Using sapply for simplified output
+
+squared_nums_vec <- sapply(nums, function(x) x^2)
+
+# Using dplyr for data manipulation (tidyverse)
+
+library(dplyr)
+my_df <- my_df %>% mutate(score_plus_5 = score + 5)
+
+# ======================= WEB API EXAMPLE =======================
+
+# Using plumber package to create a REST API
+
+# install.packages("plumber") if not installed
+
+library(plumber)
+
+#* @get /add
+#* @param a:number
+#* @param b:number
+#* @response 200 Returns sum of a and b
+function(a, b){
+as.numeric(a) + as.numeric(b)
+}
+
+# To run API:
+
+# pr <- plumber::plumb("this_file.R")
+
+# pr$run(port=8000)
+
+# ======================= TESTING =======================
+
+# Using testthat for unit testing
+
+# install.packages("testthat")
+
+library(testthat)
+
+test_that("addition works", {
+expect_equal(add_numbers(2,3),5)
+})
+
+# ======================= README =======================
+
+# R Mega Boilerplate
+
+#
+
+# Overview:
+
+# - Creator: Ross Ihaka and Robert Gentleman
+
+# - Type: Statistical programming, functional
+
+# - Popular systems/sites: Shiny apps, RStudio, ggplot2 dashboards, Bioconductor pipelines, data science pipelines in Google, Facebook, Pharma
+
+#
+
+# Features included:
+
+# - Basic types (vector, list, data frame)
+
+# - Functions with documentation comments
+
+# - Functional programming examples (lapply, sapply)
+
+# - Data manipulation with dplyr
+
+# - REST API example using plumber
+
+# - Unit testing using testthat
